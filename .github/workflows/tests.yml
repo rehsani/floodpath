@@ -1,0 +1,35 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # Login shell so the micromamba env activation persists across steps.
+        shell: bash -el {0}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up micromamba environment
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: flood_inundation
+          create-args: >-
+            python=3.12
+          init-shell: bash
+
+      - name: Install conda packages
+        run: micromamba install -y -n flood_inundation -c conda-forge --file 1a_conda_requirements.txt
+
+      - name: Install pip packages
+        run: pip install -r 1b_pip_requirements.txt
+
+      - name: Run tests
+        run: pytest -v

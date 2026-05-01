@@ -1,0 +1,6 @@
+# Installed from conda-forge by 1c_setup_env.sh.
+# rasterio bundles GDAL on conda-forge, which avoids the macOS-arm64 pain
+# of installing GDAL via pip.
+
+rasterio
+numpy

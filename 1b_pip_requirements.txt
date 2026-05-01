@@ -1,0 +1,4 @@
+# Installed via pip by 1c_setup_env.sh, on top of the conda-forge packages.
+
+ipykernel
+pytest

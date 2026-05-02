@@ -26,9 +26,12 @@ class TestDelineateBasin:
         self,
         robit_bata_flow_grid: FlowGrid,
     ) -> None:
-        # The Robit Bata fixture is a 270x270 patch with the top-left pixel at
-        # (lon=37.525, lat=11.8425) and ~0.000278° per pixel. So lat=11.80,
-        # lon=37.55 should resolve to (row=153, col=90). This test guards the
-        # lat/lon -> pixel translation inside delineate_basin.
-        basin = delineate_basin(robit_bata_flow_grid, pour_point=(11.80, 37.55))
-        assert basin.pour_pixel == (153, 90)
+        # Target the centre of pixel (row=113, col=94) so the rowcol round-trip
+        # is unambiguous regardless of how the active rasterio/GDAL handles
+        # boundary-cell rounding (round-numbers like (lat=11.80, lon=37.55)
+        # land exactly on a pixel edge and drift one pixel between platforms).
+        basin = delineate_basin(
+            robit_bata_flow_grid,
+            pour_point=(11.8109722222, 37.55125),
+        )
+        assert basin.pour_pixel == (113, 94)

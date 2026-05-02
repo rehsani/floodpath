@@ -8,8 +8,10 @@ import rasterio
 
 from dem import get_dem
 from dem.models import DEM, BoundingBox
-from hydrology import build_flow_grid
-from hydrology.models import FlowGrid
+from hydrology import build_flow_grid, compute_hand, extract_streams
+from hydrology.models import FlowGrid, Hand, StreamNetwork
+
+ROBIT_BATA_STREAM_THRESHOLD: int = 200
 
 ROBIT_BATA_FIXTURE: Path = Path(__file__).resolve().parent / "fixtures" / "robit_bata.tif"
 
@@ -48,6 +50,29 @@ def robit_bata_flow_grid(robit_bata_dem: DEM) -> FlowGrid:
     single build_flow_grid call instead of recomputing per test.
     """
     return build_flow_grid(robit_bata_dem)
+
+
+@pytest.fixture(scope="session")
+def robit_bata_streams(robit_bata_flow_grid: FlowGrid) -> StreamNetwork:
+    """StreamNetwork at the project default threshold for downstream tests."""
+    return extract_streams(
+        robit_bata_flow_grid,
+        threshold=ROBIT_BATA_STREAM_THRESHOLD,
+    )
+
+
+@pytest.fixture(scope="session")
+def robit_bata_hand(
+    robit_bata_dem: DEM,
+    robit_bata_flow_grid: FlowGrid,
+    robit_bata_streams: StreamNetwork,
+) -> Hand:
+    """HAND raster computed once per session for the Robit Bata fixture."""
+    return compute_hand(
+        grid=robit_bata_flow_grid,
+        streams=robit_bata_streams,
+        dem=robit_bata_dem,
+    )
 
 
 @pytest.fixture(scope="session")

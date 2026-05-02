@@ -65,3 +65,24 @@ class Basin:
     def cell_count(self) -> int:
         """Number of cells inside the basin."""
         return int(self.mask.sum())
+
+
+@dataclass
+class Hand:
+    """Height Above Nearest Drainage (HAND) raster, in metres.
+
+    For each cell, `values` holds the vertical distance to the nearest
+    drainage (stream) cell traced along the flow direction grid. Cells
+    that ARE stream cells have HAND = 0 by construction.
+    """
+
+    values: np.ndarray
+    transform: Affine
+    crs: str
+    bbox: BoundingBox
+    stream_threshold: int
+
+    @property
+    def shape(self) -> tuple[int, int]:
+        """Return the (rows, cols) shape of the underlying raster."""
+        return self.values.shape  # type: ignore[return-value]

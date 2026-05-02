@@ -6,7 +6,7 @@ from rasterio.errors import RasterioIOError
 from rasterio.merge import merge
 
 from .constants import DEM_BUFFER_DEG, DEM_CRS, GDAL_VSICURL_ENV
-from .models import DEM, BoundingBox
+from .models import DEM
 from .utils import bbox_from_point, copernicus_tile_url, tiles_for_bbox
 
 
@@ -62,5 +62,5 @@ def get_dem(
         elevation=elevation[0],
         transform=transform,
         crs=DEM_CRS,
-        bbox=BoundingBox(*bbox.bounds),
+        bbox=bbox,
     )

@@ -1,6 +1,9 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+# importlib mode lets us reuse basenames across test packages
+# (e.g. tests/dem/test_models.py and tests/hydrology/test_models.py).
+addopts = ["--import-mode=importlib"]
 markers = [
     "integration: tests that hit the network (Copernicus public bucket)",
 ]

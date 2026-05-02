@@ -1,0 +1,61 @@
+"""Pytest fixtures shared across the test suite."""
+
+from pathlib import Path
+
+import numpy as np
+import pytest
+import rasterio
+
+from dem import get_dem
+from dem.models import DEM, BoundingBox
+from hydrology import build_flow_grid
+from hydrology.models import FlowGrid
+
+ROBIT_BATA_FIXTURE: Path = Path(__file__).resolve().parent / "fixtures" / "robit_bata.tif"
+
+
+@pytest.fixture(scope="session")
+def robit_bata_dem() -> DEM:
+    """Load the committed Robit Bata test DEM (270x270 patch in the Lake Tana basin).
+
+    Loaded once per pytest session so downstream tests pay the disk-read cost
+    a single time. To regenerate the underlying GeoTIFF when the source data
+    changes, run `python tests/fixtures/_generate_robit_bata.py`.
+    """
+    with rasterio.open(ROBIT_BATA_FIXTURE) as src:
+        elevation = src.read(1).astype(np.float32)
+        transform = src.transform
+        crs = str(src.crs)
+        bounds = src.bounds
+    return DEM(
+        elevation=elevation,
+        transform=transform,
+        crs=crs,
+        bbox=BoundingBox(
+            min_lon=bounds.left,
+            min_lat=bounds.bottom,
+            max_lon=bounds.right,
+            max_lat=bounds.top,
+        ),
+    )
+
+
+@pytest.fixture(scope="session")
+def robit_bata_flow_grid(robit_bata_dem: DEM) -> FlowGrid:
+    """FlowGrid built once from the committed DEM fixture.
+
+    Lets every hydrology test that needs flow direction + accumulation share a
+    single build_flow_grid call instead of recomputing per test.
+    """
+    return build_flow_grid(robit_bata_dem)
+
+
+@pytest.fixture(scope="session")
+def ne_brazil_dem() -> DEM:
+    """Live DEM at (-5.0, -39.0) with the default buffer.
+
+    Session-scoped so the multiple network-bound fetcher tests sharing this
+    point only hit the Copernicus bucket once. Lazy — only instantiated if a
+    consuming test is selected (e.g. when running with the integration mark).
+    """
+    return get_dem(-5.0, -39.0)

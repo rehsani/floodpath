@@ -23,6 +23,9 @@ htmlcov/
 # macOS
 .DS_Store
 
+# Smoke-test outputs
+plots/
+
 # Local virtual envs (the project uses a named conda env, not a local one,
 # but guard against accidental commits if a contributor sets up differently).
 .venv/

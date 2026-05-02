@@ -64,7 +64,10 @@ def copernicus_tile_id(
     return f"Copernicus_DSM_COG_{COPERNICUS_TILE_RES_CODE}_" f"{ns}{abs(lat_sw):02d}_00_{ew}{abs(lon_sw):03d}_00_DEM"
 
 
-def copernicus_tile_url(lat_sw: int, lon_sw: int) -> str:
+def copernicus_tile_url(
+    lat_sw: int,
+    lon_sw: int,
+) -> str:
     """Build the public HTTPS URL for a Copernicus GLO-30 tile COG."""
     tile_id = copernicus_tile_id(lat_sw, lon_sw)
     return f"{COPERNICUS_DEM_BASE_URL}/{tile_id}/{tile_id}.tif"

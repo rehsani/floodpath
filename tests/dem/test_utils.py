@@ -2,6 +2,7 @@
 
 import pytest
 
+from dem.constants import COPERNICUS_DEM_BASE_URL
 from dem.models import BoundingBox
 from dem.utils import bbox_from_point, copernicus_tile_id, copernicus_tile_url, tiles_for_bbox
 
@@ -75,13 +76,13 @@ class TestCopernicusTileId:
         assert copernicus_tile_id(0, 0) == "Copernicus_DSM_COG_10_N00_00_E000_00_DEM"
 
     def test_lat_padded_to_two_digits(self) -> None:
-        assert "N03_00" in copernicus_tile_id(3, 50)
+        assert copernicus_tile_id(3, 50) == "Copernicus_DSM_COG_10_N03_00_E050_00_DEM"
 
     def test_lon_padded_to_three_digits(self) -> None:
-        assert "E007_00" in copernicus_tile_id(50, 7)
+        assert copernicus_tile_id(50, 7) == "Copernicus_DSM_COG_10_N50_00_E007_00_DEM"
 
     def test_lon_three_digits_no_extra_padding(self) -> None:
-        assert "W179_00" in copernicus_tile_id(0, -179)
+        assert copernicus_tile_id(0, -179) == "Copernicus_DSM_COG_10_N00_00_W179_00_DEM"
 
     def test_mixed_hemisphere(self) -> None:
         assert copernicus_tile_id(45, -120) == "Copernicus_DSM_COG_10_N45_00_W120_00_DEM"
@@ -90,13 +91,10 @@ class TestCopernicusTileId:
 class TestCopernicusTileUrl:
     def test_url_has_tile_id_in_path_twice(self) -> None:
         url = copernicus_tile_url(47, 7)
-        assert url == (
-            "https://copernicus-dem-30m.s3.amazonaws.com/"
-            "Copernicus_DSM_COG_10_N47_00_E007_00_DEM/"
-            "Copernicus_DSM_COG_10_N47_00_E007_00_DEM.tif"
-        )
+        tile_id = copernicus_tile_id(47, 7)
+        assert url == f"{COPERNICUS_DEM_BASE_URL}/{tile_id}/{tile_id}.tif"
 
     def test_url_for_southern_western_tile(self) -> None:
         url = copernicus_tile_url(-5, -39)
-        assert url.endswith("S05_00_W039_00_DEM.tif")
-        assert "S05_00_W039_00_DEM/" in url
+        tile_id = copernicus_tile_id(-5, -39)
+        assert url == f"{COPERNICUS_DEM_BASE_URL}/{tile_id}/{tile_id}.tif"

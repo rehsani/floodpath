@@ -42,6 +42,17 @@ class TestTilesForBbox:
         bbox = BoundingBox(min_lon=29.5, min_lat=9.5, max_lon=30.5, max_lat=10.5)
         assert sorted(tiles_for_bbox(bbox)) == [(8, 21), (8, 22), (9, 21), (9, 22)]
 
+    def test_bbox_spanning_three_rows_includes_interior_row(self) -> None:
+        # A bbox covering 0-25N and 0-30E spans rows 7,8,9 and cols 19,20,21
+        # (9 tiles total). A 4-corner-only enumeration would miss the
+        # interior (row 8, col 20) tiles.
+        bbox = BoundingBox(min_lon=0.5, min_lat=0.5, max_lon=29.5, max_lat=24.5)
+        assert sorted(tiles_for_bbox(bbox)) == [
+            (7, 19), (7, 20), (7, 21),
+            (8, 19), (8, 20), (8, 21),
+            (9, 19), (9, 20), (9, 21),
+        ]
+
 
 class TestGhslTileFilename:
     def test_basic(self) -> None:

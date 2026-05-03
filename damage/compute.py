@@ -51,6 +51,16 @@ def compute_damage(
         ValueError: The depth and exposure grids cannot be aligned by an
             integer upsampling factor.
     """
+    if any(
+        abs(d - e) > RATIO_TOLERANCE
+        for d, e in zip(depth.bbox.bounds, exposure.bbox.bounds)
+    ):
+        raise ValueError(
+            f"depth and exposure cover different geographic regions: "
+            f"depth.bbox={depth.bbox.bounds} vs exposure.bbox={exposure.bbox.bounds}. "
+            "Both rasters must be fetched for the same lat/lon/buffer."
+        )
+
     rows_depth, cols_depth = depth.shape
     rows_exp, cols_exp = exposure.shape
 

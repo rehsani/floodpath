@@ -17,8 +17,11 @@ def compute_hand(
     array passed in. Without reconciliation, a handful of cells end up
     with negative HAND because the filled stream sits slightly above the
     raw cell. We pre-process via `dem_adjust`, which enforces monotonically
-    decreasing elevation along flow paths, so the resulting HAND is
-    non-negative everywhere and stream cells have exactly 0.
+    decreasing elevation along flow paths, so HAND is non-negative for
+    valid cells and stream cells have exactly 0. Cells whose source DEM
+    was NaN return the pyflwdir nodata sentinel (a negative value);
+    consumers should treat those as 'not part of the drainage' (see
+    `damage.compute_inundation_depth`, which masks them out).
 
     Args:
         grid: FlowGrid produced by build_flow_grid.

@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+from rasterio.transform import from_bounds
 
 from damage import (
     JRC_AFRICA_RESIDENTIAL,
@@ -9,6 +10,8 @@ from damage import (
     compute_inundation_depth,
 )
 from damage.compute import _upsample_preserving_total
+from damage.models import InundationDepth
+from dem.models import BoundingBox
 from exposure.models import ExposureGrid
 from hydrology.models import Hand
 
@@ -83,3 +86,25 @@ class TestComputeDamage:
         assert dmg.water_level == 3.0
         assert "Africa" in dmg.curve_name
         assert "damaged" in dmg.units
+
+    def test_mismatched_bboxes_raise(self) -> None:
+        # Depth and exposure that cover different regions but happen to have an
+        # integer shape ratio must be rejected — otherwise we'd silently combine
+        # the wrong rasters and produce nonsense damage.
+        depth = InundationDepth(
+            values=np.full((90, 90), 2.0, dtype=np.float64),
+            transform=from_bounds(0.0, 0.0, 1.0, 1.0, 90, 90),
+            crs="EPSG:4326",
+            bbox=BoundingBox(0.0, 0.0, 1.0, 1.0),
+            water_level=2.0,
+        )
+        exposure = ExposureGrid(
+            values=np.full((30, 30), 100.0, dtype=np.uint16),
+            transform=from_bounds(50.0, 50.0, 51.0, 51.0, 30, 30),
+            crs="EPSG:4326",
+            bbox=BoundingBox(50.0, 50.0, 51.0, 51.0),
+            epoch=2020,
+            units="m^2 of built-up surface per cell",
+        )
+        with pytest.raises(ValueError, match="different geographic regions"):
+            compute_damage(depth, exposure, JRC_AFRICA_RESIDENTIAL)

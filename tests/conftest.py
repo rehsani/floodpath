@@ -16,6 +16,9 @@ ROBIT_BATA_STREAM_THRESHOLD: int = 200
 ROBIT_BATA_GHSL_FIXTURE: Path = (
     Path(__file__).resolve().parent / "fixtures" / "robit_bata_ghsl.tif"
 )
+ROBIT_BATA_WORLDPOP_FIXTURE: Path = (
+    Path(__file__).resolve().parent / "fixtures" / "robit_bata_worldpop.tif"
+)
 
 ROBIT_BATA_FIXTURE: Path = Path(__file__).resolve().parent / "fixtures" / "robit_bata.tif"
 
@@ -104,6 +107,34 @@ def robit_bata_ghsl() -> ExposureGrid:
         ),
         epoch=2020,
         units="m^2 of built-up surface per cell",
+    )
+
+
+@pytest.fixture(scope="session")
+def robit_bata_worldpop() -> ExposureGrid:
+    """Load the committed Robit Bata WorldPop fixture (90x90 patch, year 2020).
+
+    Same bbox as the GHSL fixture, sampled at WorldPop's 100 m constrained
+    population product for Ethiopia. Regenerate via
+    `python tests/fixtures/_generate_robit_bata_worldpop.py`.
+    """
+    with rasterio.open(ROBIT_BATA_WORLDPOP_FIXTURE) as src:
+        values = src.read(1).astype(np.float32)
+        transform = src.transform
+        crs = str(src.crs)
+        bounds = src.bounds
+    return ExposureGrid(
+        values=values,
+        transform=transform,
+        crs=crs,
+        bbox=BoundingBox(
+            min_lon=bounds.left,
+            min_lat=bounds.bottom,
+            max_lon=bounds.right,
+            max_lat=bounds.top,
+        ),
+        epoch=2020,
+        units="people per cell",
     )
 
 

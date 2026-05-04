@@ -31,3 +31,24 @@ GHSL_UNITS: str = "m^2 of built-up surface per cell"
 
 # Per-user cache directory; siblings to other potential exposure sources later.
 DEFAULT_CACHE_DIR: Path = Path.home() / ".cache" / "flood_inundation" / "ghsl"
+
+
+# --- WorldPop (constrained 100 m population, R2020 maxar_v1) ---------------
+
+WORLDPOP_BASE_URL: str = (
+    "https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained"
+)
+WORLDPOP_PRODUCT_VERSION: str = "maxar_v1"
+WORLDPOP_AVAILABLE_YEARS: tuple[int, ...] = tuple(range(2000, 2021))
+WORLDPOP_DEFAULT_YEAR: int = 2020
+WORLDPOP_BUFFER_DEG: float = 0.1
+WORLDPOP_CRS: str = "EPSG:4326"
+WORLDPOP_UNITS: str = "people per cell"
+
+# WorldPop's server does not honour HTTP range requests, so /vsicurl/
+# windowed reads are not viable. Download whole country files (~tens of MB)
+# on first hit and read windows from the local cache.
+WORLDPOP_CACHE_DIR: Path = (
+    Path.home() / ".cache" / "flood_inundation" / "worldpop"
+)
+

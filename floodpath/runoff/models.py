@@ -9,6 +9,8 @@ from floodpath.dem.models import BoundingBox
 
 from .constants import CN_NODATA, CN_UNITS
 
+RUNOFF_UNITS: str = "mm (runoff depth, SCS-CN)"
+
 
 @dataclass
 class CurveNumberGrid:
@@ -65,3 +67,41 @@ class CurveNumberGrid:
         # is already excluded by the mask but be defensive about float math.
         out[mask] = 25400.0 / cn - 254.0
         return out
+
+
+@dataclass
+class RunoffGrid:
+    """Per-cell runoff depth Q (mm) from the SCS-CN equation.
+
+    Pair-companion to PrecipGrid. The same grid that carried `mm` of
+    rainfall now carries `mm` of effective runoff depth — the share of
+    precipitation that doesn't infiltrate. Cells where CN was nodata
+    inherit NaN.
+
+    `precip_source` records where the input precipitation came from
+    (`"uniform"`, `"ERA5"`, ...) so consumers can attribute results.
+    """
+
+    values: np.ndarray
+    transform: Affine
+    crs: str
+    bbox: BoundingBox
+    precip_source: str
+    units: str = RUNOFF_UNITS
+
+    @property
+    def shape(self) -> tuple[int, int]:
+        """Return the (rows, cols) shape of the underlying raster."""
+        return self.values.shape  # type: ignore[return-value]
+
+    def stats(self) -> dict[str, float]:
+        """Summary statistics over cells with a finite Q."""
+        valid = self.values[~np.isnan(self.values)]
+        if valid.size == 0:
+            return {"min": 0.0, "max": 0.0, "mean": 0.0, "median": 0.0}
+        return {
+            "min": float(valid.min()),
+            "max": float(valid.max()),
+            "mean": float(valid.mean()),
+            "median": float(np.median(valid)),
+        }

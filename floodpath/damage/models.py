@@ -34,9 +34,15 @@ class DamageMap:
     """Per-cell flood damage raster with metadata about how it was produced.
 
     `values` carries the per-cell damage in the unit reported by `units`
-    (typically m^2 of damaged built-up surface). `water_level` and
-    `curve_name` document the scenario assumption so two DamageMaps can
+    (typically m^2 of damaged built-up surface). `water_level`, `scenario`,
+    and `curve_name` document the input assumptions so two DamageMaps can
     be compared without ambiguity.
+
+    For static-flood scenarios `water_level` is the scalar input that drove
+    the inundation; for rainfall-driven scenarios it's the maximum
+    per-cell depth observed (a useful one-number summary even when the
+    field varies spatially), and `scenario` records the precip source,
+    event duration, and hydraulic method.
     """
 
     values: np.ndarray
@@ -46,6 +52,7 @@ class DamageMap:
     water_level: float
     curve_name: str
     units: str
+    scenario: str = "static"
 
     @property
     def shape(self) -> tuple[int, int]:

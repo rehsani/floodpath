@@ -30,7 +30,7 @@ GHSL_CRS: str = "EPSG:4326"
 GHSL_UNITS: str = "m^2 of built-up surface per cell"
 
 # Per-user cache directory; siblings to other potential exposure sources later.
-DEFAULT_CACHE_DIR: Path = Path.home() / ".cache" / "flood_inundation" / "ghsl"
+DEFAULT_CACHE_DIR: Path = Path.home() / ".cache" / "floodpath" / "ghsl"
 
 
 # --- WorldPop (constrained 100 m population, R2020 maxar_v1) ---------------
@@ -49,7 +49,7 @@ WORLDPOP_UNITS: str = "people per cell"
 # windowed reads are not viable. Download whole country files (~tens of MB)
 # on first hit and read windows from the local cache.
 WORLDPOP_CACHE_DIR: Path = (
-    Path.home() / ".cache" / "flood_inundation" / "worldpop"
+    Path.home() / ".cache" / "floodpath" / "worldpop"
 )
 
 
@@ -58,4 +58,4 @@ WORLDPOP_CACHE_DIR: Path = (
 OVERPASS_URL: str = "https://overpass-api.de/api/interpreter"
 OSM_BUFFER_DEG: float = 0.1
 OSM_DEFAULT_TIMEOUT_S: int = 60
-OSM_USER_AGENT: str = "flood_inundation/0.1 (research; geospatial pipeline)"
+OSM_USER_AGENT: str = "floodpath/0.1 (research; geospatial pipeline)"

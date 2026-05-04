@@ -2,9 +2,9 @@
 
 import numpy as np
 
-from dem.models import DEM
-from hydrology import build_flow_grid
-from hydrology.models import FlowGrid
+from floodpath.dem.models import DEM
+from floodpath.hydrology import build_flow_grid
+from floodpath.hydrology.models import FlowGrid
 
 
 class TestBuildFlowGrid:

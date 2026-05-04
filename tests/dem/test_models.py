@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from rasterio.transform import from_bounds
 
-from dem.models import DEM, BoundingBox
+from floodpath.dem.models import DEM, BoundingBox
 
 
 class TestBoundingBox:

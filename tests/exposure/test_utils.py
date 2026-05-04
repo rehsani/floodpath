@@ -1,8 +1,8 @@
 """Unit tests for exposure.utils."""
 
-from dem.models import BoundingBox
-from exposure.constants import GHSL_BASE_URL
-from exposure.utils import (
+from floodpath.dem.models import BoundingBox
+from floodpath.exposure.constants import GHSL_BASE_URL
+from floodpath.exposure.utils import (
     ghsl_tile_filename,
     ghsl_tile_id,
     ghsl_tile_url,

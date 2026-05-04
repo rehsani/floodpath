@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from exposure import get_worldpop_population
-from exposure.models import ExposureGrid
-from exposure.worldpop import worldpop_country_filename, worldpop_country_url
+from floodpath.exposure import get_worldpop_population
+from floodpath.exposure.models import ExposureGrid
+from floodpath.exposure.worldpop import worldpop_country_filename, worldpop_country_url
 
 
 class TestWorldPopUrlBuilder:

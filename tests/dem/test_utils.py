@@ -2,9 +2,9 @@
 
 import pytest
 
-from dem.constants import COPERNICUS_DEM_BASE_URL
-from dem.models import BoundingBox
-from dem.utils import bbox_from_point, copernicus_tile_id, copernicus_tile_url, tiles_for_bbox
+from floodpath.dem.constants import COPERNICUS_DEM_BASE_URL
+from floodpath.dem.models import BoundingBox
+from floodpath.dem.utils import bbox_from_point, copernicus_tile_id, copernicus_tile_url, tiles_for_bbox
 
 
 class TestBboxFromPoint:

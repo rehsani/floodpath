@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from dem import get_dem
-from dem.models import DEM
+from floodpath.dem import get_dem
+from floodpath.dem.models import DEM
 
 
 @pytest.mark.integration

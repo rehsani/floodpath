@@ -18,7 +18,7 @@ if str(PROJECT_ROOT) not in sys.path:
 import rasterio
 from rasterio.profiles import default_gtiff_profile
 
-from exposure import get_worldpop_population
+from floodpath.exposure import get_worldpop_population
 
 FIXTURE_PATH: Path = Path(__file__).resolve().parent / "robit_bata_worldpop.tif"
 FIXTURE_LAT: float = 11.805

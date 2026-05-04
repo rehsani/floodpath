@@ -20,9 +20,9 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import urllib.request
 
-from dem.utils import bbox_from_point
-from exposure.constants import OSM_USER_AGENT, OVERPASS_URL
-from exposure.osm import _build_overpass_query
+from floodpath.dem.utils import bbox_from_point
+from floodpath.exposure.constants import OSM_USER_AGENT, OVERPASS_URL
+from floodpath.exposure.osm import _build_overpass_query
 
 FIXTURE_PATH: Path = Path(__file__).resolve().parent / "robit_bata_osm.json"
 FIXTURE_LAT: float = 11.805

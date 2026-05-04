@@ -2,7 +2,7 @@
 
 import pyflwdir
 
-from dem.models import DEM
+from floodpath.dem.models import DEM
 
 from .constants import DEM_NODATA_SENTINEL
 from .models import FlowGrid

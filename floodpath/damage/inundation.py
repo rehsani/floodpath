@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from hydrology.models import Hand
+from floodpath.hydrology.models import Hand
 
 from .models import InundationDepth
 

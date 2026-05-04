@@ -8,8 +8,8 @@ know to regenerate. All other fixture-consuming tests stay offline.
 import numpy as np
 import pytest
 
-from dem import get_dem
-from dem.models import DEM
+from floodpath.dem import get_dem
+from floodpath.dem.models import DEM
 from tests.fixtures._generate_robit_bata import (
     FIXTURE_BUFFER_DEG,
     FIXTURE_LAT,

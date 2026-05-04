@@ -2,7 +2,7 @@
 
 import math
 
-from dem.models import BoundingBox
+from floodpath.dem.models import BoundingBox
 
 from .constants import (
     GHSL_BASE_URL,

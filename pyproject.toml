@@ -1,3 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floodpath"
+version = "0.1.0"
+description = "Modular Python pipeline for HAND-based flood inundation and damage estimation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Reza Ehsani", email = "rezaa.ehsaani@gmail.com" },
+]
+keywords = ["flood", "hydrology", "geospatial", "DEM", "HAND", "inundation", "damage", "remote-sensing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Hydrology",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.24",
+    "rasterio>=1.3",
+    "pyflwdir>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/rehsani/floodpath"
+Repository = "https://github.com/rehsani/floodpath"
+Issues = "https://github.com/rehsani/floodpath/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["floodpath*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

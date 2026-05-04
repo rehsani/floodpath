@@ -8,12 +8,12 @@ import rasterio
 
 import json
 
-from dem import get_dem
-from dem.models import DEM, BoundingBox
-from exposure import parse_overpass_response
-from exposure.models import BuildingCollection, ExposureGrid
-from hydrology import build_flow_grid, compute_hand, extract_streams
-from hydrology.models import FlowGrid, Hand, StreamNetwork
+from floodpath.dem import get_dem
+from floodpath.dem.models import DEM, BoundingBox
+from floodpath.exposure import parse_overpass_response
+from floodpath.exposure.models import BuildingCollection, ExposureGrid
+from floodpath.hydrology import build_flow_grid, compute_hand, extract_streams
+from floodpath.hydrology.models import FlowGrid, Hand, StreamNetwork
 
 ROBIT_BATA_STREAM_THRESHOLD: int = 200
 ROBIT_BATA_GHSL_FIXTURE: Path = (

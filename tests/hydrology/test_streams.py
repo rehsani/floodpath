@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from hydrology import extract_streams
-from hydrology.models import FlowGrid
+from floodpath.hydrology import extract_streams
+from floodpath.hydrology.models import FlowGrid
 
 
 class TestExtractStreams:

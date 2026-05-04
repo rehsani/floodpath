@@ -20,7 +20,7 @@ if str(PROJECT_ROOT) not in sys.path:
 import rasterio
 from rasterio.profiles import default_gtiff_profile
 
-from dem import get_dem
+from floodpath.dem import get_dem
 
 FIXTURE_PATH: Path = Path(__file__).resolve().parent / "robit_bata.tif"
 FIXTURE_LAT: float = 11.805

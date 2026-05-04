@@ -2,8 +2,8 @@
 
 import pytest
 
-from damage import compute_inundation_depth
-from hydrology.models import Hand
+from floodpath.damage import compute_inundation_depth
+from floodpath.hydrology.models import Hand
 
 
 class TestComputeInundationDepth:

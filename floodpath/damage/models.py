@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import numpy as np
 from rasterio.transform import Affine
 
-from dem.models import BoundingBox
+from floodpath.dem.models import BoundingBox
 
 
 @dataclass

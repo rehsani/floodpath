@@ -4,9 +4,9 @@ import math
 
 import pytest
 
-from exposure import get_osm_buildings, parse_overpass_response
-from exposure.models import BuildingCollection, BuildingFootprint
-from exposure.osm import _polygon_area_m2
+from floodpath.exposure import get_osm_buildings, parse_overpass_response
+from floodpath.exposure.models import BuildingCollection, BuildingFootprint
+from floodpath.exposure.osm import _polygon_area_m2
 
 
 class TestPolygonAreaApproximation:

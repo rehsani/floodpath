@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from hydrology.models import Hand, StreamNetwork
+from floodpath.hydrology.models import Hand, StreamNetwork
 
 
 class TestComputeHand:

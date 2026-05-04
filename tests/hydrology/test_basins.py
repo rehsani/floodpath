@@ -3,8 +3,8 @@
 import numpy as np
 from rasterio.transform import xy
 
-from hydrology import delineate_basin
-from hydrology.models import FlowGrid
+from floodpath.hydrology import delineate_basin
+from floodpath.hydrology.models import FlowGrid
 
 
 class TestDelineateBasin:

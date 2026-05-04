@@ -4,7 +4,7 @@ import argparse
 
 import numpy as np
 
-from dem import get_dem
+from floodpath.dem import get_dem
 
 
 def _summarize_dem(lat: float, lon: float) -> None:

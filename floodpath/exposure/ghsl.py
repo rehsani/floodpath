@@ -9,8 +9,8 @@ from pathlib import Path
 import rasterio
 from rasterio.merge import merge
 
-from dem.models import BoundingBox
-from dem.utils import bbox_from_point
+from floodpath.dem.models import BoundingBox
+from floodpath.dem.utils import bbox_from_point
 
 from .constants import (
     DEFAULT_CACHE_DIR,
@@ -84,7 +84,7 @@ def get_ghsl_built(
         buffer_deg: Half-width of the square bbox around the point, degrees.
         epoch: Year of the GHSL product (one of GHSL_AVAILABLE_EPOCHS).
         cache_dir: Where to store extracted tiles. Defaults to
-            ~/.cache/flood_inundation/ghsl/.
+            ~/.cache/floodpath/ghsl/.
 
     Returns:
         ExposureGrid carrying the m^2 built-up array, georef, and metadata.

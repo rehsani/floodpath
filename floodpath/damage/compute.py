@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from exposure.models import ExposureGrid
+from floodpath.exposure.models import ExposureGrid
 
 from .constants import RATIO_TOLERANCE
 from .curves import DepthDamageCurve

@@ -6,7 +6,7 @@ import numpy as np
 from pyflwdir import FlwdirRaster
 from rasterio.transform import Affine
 
-from dem.models import BoundingBox
+from floodpath.dem.models import BoundingBox
 
 
 @dataclass

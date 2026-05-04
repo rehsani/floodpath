@@ -1,6 +1,6 @@
 """Compute Height Above Nearest Drainage (HAND) per cell."""
 
-from dem.models import DEM
+from floodpath.dem.models import DEM
 
 from .models import FlowGrid, Hand, StreamNetwork
 

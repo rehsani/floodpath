@@ -9,8 +9,8 @@ import numpy as np
 import rasterio
 from rasterio.windows import from_bounds, transform as window_transform
 
-from dem.models import BoundingBox
-from dem.utils import bbox_from_point
+from floodpath.dem.models import BoundingBox
+from floodpath.dem.utils import bbox_from_point
 
 from .constants import (
     WORLDPOP_AVAILABLE_YEARS,
@@ -106,7 +106,7 @@ def get_worldpop_population(
         buffer_deg: Half-width of the square bbox around the point, degrees.
         year: One of WORLDPOP_AVAILABLE_YEARS (2000-2020 inclusive).
         cache_dir: Where to store country files. Defaults to
-            ~/.cache/flood_inundation/worldpop/.
+            ~/.cache/floodpath/worldpop/.
 
     Returns:
         ExposureGrid with population per cell.

@@ -10,8 +10,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from exposure import get_ghsl_built
-from exposure.models import ExposureGrid
+from floodpath.exposure import get_ghsl_built
+from floodpath.exposure.models import ExposureGrid
 from tests.fixtures._generate_robit_bata_ghsl import (
     FIXTURE_BUFFER_DEG,
     FIXTURE_EPOCH,

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from exposure import get_ghsl_built
+from floodpath.exposure import get_ghsl_built
 
 
 class TestGetGhslBuiltOffline:

@@ -3,7 +3,7 @@
 import numpy as np
 from rasterio.transform import from_bounds
 
-from hydrology.utils import lonlat_to_rowcol, replace_nan_with_sentinel
+from floodpath.hydrology.utils import lonlat_to_rowcol, replace_nan_with_sentinel
 
 
 class TestReplaceNanWithSentinel:

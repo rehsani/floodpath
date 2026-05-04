@@ -20,13 +20,13 @@ jobs:
       - name: Set up micromamba environment
         uses: mamba-org/setup-micromamba@v2
         with:
-          environment-name: flood_inundation
+          environment-name: floodpath
           create-args: >-
             python=3.12
           init-shell: bash
 
       - name: Install conda packages
-        run: micromamba install -y -n flood_inundation -c conda-forge --file 1a_conda_requirements.txt
+        run: micromamba install -y -n floodpath -c conda-forge --file 1a_conda_requirements.txt
 
       - name: Install pip packages
         run: pip install -r 1b_pip_requirements.txt

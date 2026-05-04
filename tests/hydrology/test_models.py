@@ -3,7 +3,7 @@
 import numpy as np
 from rasterio.transform import from_bounds
 
-from hydrology.models import Basin
+from floodpath.hydrology.models import Basin
 
 
 class TestBasin:

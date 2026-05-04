@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from damage.curves import (
+from floodpath.damage.curves import (
     JRC_AFRICA_RESIDENTIAL,
     JRC_ASIA_RESIDENTIAL,
     JRC_ASSET_CLASSES,

@@ -20,7 +20,7 @@ if str(PROJECT_ROOT) not in sys.path:
 import rasterio
 from rasterio.profiles import default_gtiff_profile
 
-from exposure import get_ghsl_built
+from floodpath.exposure import get_ghsl_built
 
 FIXTURE_PATH: Path = Path(__file__).resolve().parent / "robit_bata_ghsl.tif"
 FIXTURE_LAT: float = 11.805

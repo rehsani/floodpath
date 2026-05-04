@@ -3,7 +3,7 @@
 
 set -e
 
-ENV_NAME="flood_inundation"
+ENV_NAME="floodpath"
 PYTHON_VERSION="3.12.3"
 SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 CONDA_REQUIREMENTS="${SCRIPT_DIR}/1a_conda_requirements.txt"

@@ -1,6 +1,6 @@
 """Unit tests for exposure.models."""
 
-from exposure.models import ExposureGrid
+from floodpath.exposure.models import ExposureGrid
 
 
 class TestExposureGrid:

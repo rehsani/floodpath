@@ -4,16 +4,16 @@ import numpy as np
 import pytest
 from rasterio.transform import from_bounds
 
-from damage import (
+from floodpath.damage import (
     JRC_AFRICA_RESIDENTIAL,
     compute_damage,
     compute_inundation_depth,
 )
-from damage.compute import _upsample_preserving_total
-from damage.models import InundationDepth
-from dem.models import BoundingBox
-from exposure.models import ExposureGrid
-from hydrology.models import Hand
+from floodpath.damage.compute import _upsample_preserving_total
+from floodpath.damage.models import InundationDepth
+from floodpath.dem.models import BoundingBox
+from floodpath.exposure.models import ExposureGrid
+from floodpath.hydrology.models import Hand
 
 
 class TestUpsamplePreservingTotal:

@@ -7,8 +7,8 @@ import urllib.request
 from collections.abc import Iterable
 from types import MappingProxyType
 
-from dem.models import BoundingBox
-from dem.utils import bbox_from_point
+from floodpath.dem.models import BoundingBox
+from floodpath.dem.utils import bbox_from_point
 
 from .constants import (
     OSM_BUFFER_DEG,

@@ -16,6 +16,7 @@ from floodpath.hydrology import build_flow_grid, compute_hand, extract_streams
 from floodpath.hydrology.models import FlowGrid, Hand, StreamNetwork
 from floodpath.landuse import WORLDCOVER_CLASSES
 from floodpath.landuse.models import LanduseGrid
+from floodpath.soil.models import TextureGrid
 
 ROBIT_BATA_STREAM_THRESHOLD: int = 200
 ROBIT_BATA_GHSL_FIXTURE: Path = (
@@ -29,6 +30,9 @@ ROBIT_BATA_OSM_FIXTURE: Path = (
 )
 ROBIT_BATA_WORLDCOVER_FIXTURE: Path = (
     Path(__file__).resolve().parent / "fixtures" / "robit_bata_worldcover.tif"
+)
+ROBIT_BATA_SOIL_FIXTURE: Path = (
+    Path(__file__).resolve().parent / "fixtures" / "robit_bata_soil.tif"
 )
 
 ROBIT_BATA_FIXTURE: Path = Path(__file__).resolve().parent / "fixtures" / "robit_bata.tif"
@@ -188,6 +192,37 @@ def robit_bata_worldcover() -> LanduseGrid:
         epoch=2021,
         classes=dict(WORLDCOVER_CLASSES),
         units="ESA WorldCover class code",
+    )
+
+
+@pytest.fixture(scope="session")
+def robit_bata_soil() -> TextureGrid:
+    """Load the committed Robit Bata SoilGrids fixture (33x33 cells, ~250 m).
+
+    Multiband float32 GeoTIFF with sand/silt/clay (% by mass) at the 0-30 cm
+    depth-weighted topsoil composition (default `depths`). Regenerate via
+    `python tests/fixtures/_generate_robit_bata_soil.py`.
+    """
+    with rasterio.open(ROBIT_BATA_SOIL_FIXTURE) as src:
+        sand = src.read(1)
+        silt = src.read(2)
+        clay = src.read(3)
+        transform = src.transform
+        crs = str(src.crs)
+        bounds = src.bounds
+    return TextureGrid(
+        sand=sand,
+        silt=silt,
+        clay=clay,
+        transform=transform,
+        crs=crs,
+        bbox=BoundingBox(
+            min_lon=bounds.left,
+            min_lat=bounds.bottom,
+            max_lon=bounds.right,
+            max_lat=bounds.top,
+        ),
+        depths=("0-5cm", "5-15cm", "15-30cm"),
     )
 
 

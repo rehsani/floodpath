@@ -14,6 +14,8 @@ from floodpath.exposure import parse_overpass_response
 from floodpath.exposure.models import BuildingCollection, ExposureGrid
 from floodpath.hydrology import build_flow_grid, compute_hand, extract_streams
 from floodpath.hydrology.models import FlowGrid, Hand, StreamNetwork
+from floodpath.landuse import WORLDCOVER_CLASSES
+from floodpath.landuse.models import LanduseGrid
 
 ROBIT_BATA_STREAM_THRESHOLD: int = 200
 ROBIT_BATA_GHSL_FIXTURE: Path = (
@@ -24,6 +26,9 @@ ROBIT_BATA_WORLDPOP_FIXTURE: Path = (
 )
 ROBIT_BATA_OSM_FIXTURE: Path = (
     Path(__file__).resolve().parent / "fixtures" / "robit_bata_osm.json"
+)
+ROBIT_BATA_WORLDCOVER_FIXTURE: Path = (
+    Path(__file__).resolve().parent / "fixtures" / "robit_bata_worldcover.tif"
 )
 
 ROBIT_BATA_FIXTURE: Path = Path(__file__).resolve().parent / "fixtures" / "robit_bata.tif"
@@ -155,6 +160,35 @@ def robit_bata_osm() -> BuildingCollection:
     with open(ROBIT_BATA_OSM_FIXTURE) as f:
         payload = json.load(f)
     return parse_overpass_response(payload)
+
+
+@pytest.fixture(scope="session")
+def robit_bata_worldcover() -> LanduseGrid:
+    """Load the committed Robit Bata WorldCover fixture (900x900 patch, year 2021).
+
+    Same bbox as the DEM/GHSL/WorldPop fixtures, sampled at ESA WorldCover
+    10 m (v200, year 2021). Regenerate via
+    `python tests/fixtures/_generate_robit_bata_worldcover.py`.
+    """
+    with rasterio.open(ROBIT_BATA_WORLDCOVER_FIXTURE) as src:
+        values = src.read(1)
+        transform = src.transform
+        crs = str(src.crs)
+        bounds = src.bounds
+    return LanduseGrid(
+        values=values,
+        transform=transform,
+        crs=crs,
+        bbox=BoundingBox(
+            min_lon=bounds.left,
+            min_lat=bounds.bottom,
+            max_lon=bounds.right,
+            max_lat=bounds.top,
+        ),
+        epoch=2021,
+        classes=dict(WORLDCOVER_CLASSES),
+        units="ESA WorldCover class code",
+    )
 
 
 @pytest.fixture(scope="session")

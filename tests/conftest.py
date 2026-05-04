@@ -6,9 +6,12 @@ import numpy as np
 import pytest
 import rasterio
 
+import json
+
 from dem import get_dem
 from dem.models import DEM, BoundingBox
-from exposure.models import ExposureGrid
+from exposure import parse_overpass_response
+from exposure.models import BuildingCollection, ExposureGrid
 from hydrology import build_flow_grid, compute_hand, extract_streams
 from hydrology.models import FlowGrid, Hand, StreamNetwork
 
@@ -18,6 +21,9 @@ ROBIT_BATA_GHSL_FIXTURE: Path = (
 )
 ROBIT_BATA_WORLDPOP_FIXTURE: Path = (
     Path(__file__).resolve().parent / "fixtures" / "robit_bata_worldpop.tif"
+)
+ROBIT_BATA_OSM_FIXTURE: Path = (
+    Path(__file__).resolve().parent / "fixtures" / "robit_bata_osm.json"
 )
 
 ROBIT_BATA_FIXTURE: Path = Path(__file__).resolve().parent / "fixtures" / "robit_bata.tif"
@@ -136,6 +142,19 @@ def robit_bata_worldpop() -> ExposureGrid:
         epoch=2020,
         units="people per cell",
     )
+
+
+@pytest.fixture(scope="session")
+def robit_bata_osm() -> BuildingCollection:
+    """Parse the committed Robit Bata OSM Overpass response into buildings.
+
+    Saved as raw JSON so the fixture exercises `parse_overpass_response`
+    end to end. Regenerate via
+    `python tests/fixtures/_generate_robit_bata_osm.py`.
+    """
+    with open(ROBIT_BATA_OSM_FIXTURE) as f:
+        payload = json.load(f)
+    return parse_overpass_response(payload)
 
 
 @pytest.fixture(scope="session")

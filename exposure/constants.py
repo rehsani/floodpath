@@ -52,3 +52,10 @@ WORLDPOP_CACHE_DIR: Path = (
     Path.home() / ".cache" / "flood_inundation" / "worldpop"
 )
 
+
+# --- OpenStreetMap building footprints via Overpass API --------------------
+
+OVERPASS_URL: str = "https://overpass-api.de/api/interpreter"
+OSM_BUFFER_DEG: float = 0.1
+OSM_DEFAULT_TIMEOUT_S: int = 60
+OSM_USER_AGENT: str = "flood_inundation/0.1 (research; geospatial pipeline)"

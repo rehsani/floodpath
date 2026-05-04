@@ -1,12 +1,17 @@
 """Combine inundation depth + exposure + depth-damage curve -> DamageMap."""
 
+from typing import Union
+
 import numpy as np
 
 from floodpath.exposure.models import ExposureGrid
+from floodpath.routing.flood import RainfallInundationDepth
 
 from .constants import RATIO_TOLERANCE
 from .curves import DepthDamageCurve
 from .models import DamageMap, InundationDepth
+
+InundationLike = Union[InundationDepth, RainfallInundationDepth]
 
 
 def _upsample_preserving_total(
@@ -26,7 +31,7 @@ def _upsample_preserving_total(
 
 
 def compute_damage(
-    depth: InundationDepth,
+    depth: InundationLike,
     exposure: ExposureGrid,
     curve: DepthDamageCurve,
 ) -> DamageMap:
@@ -38,8 +43,19 @@ def compute_damage(
     built-up area is preserved. Per-cell damage =
     depth_damage_fraction(depth) * upsampled_built_up_area.
 
+    Accepts either:
+      * `InundationDepth` from `compute_inundation_depth(hand, water_level=L)`
+        (static scenario, single user-supplied L); produces
+        `scenario = "static water level L m"`.
+      * `RainfallInundationDepth` from `compute_rainfall_inundation(...)`
+        (rainfall-driven, per-cell water depth varies with the upstream
+        Manning solution); produces a scenario string capturing the
+        precip source, event duration, and hydraulic method, with
+        `water_level` set to the per-cell maximum depth as a scalar
+        summary.
+
     Args:
-        depth: InundationDepth from compute_inundation_depth.
+        depth: Either kind of inundation depth grid.
         exposure: ExposureGrid carrying the per-cell built-up surface (m^2).
         curve: Depth-damage curve to apply (e.g. JRC_AFRICA_RESIDENTIAL).
 
@@ -88,12 +104,26 @@ def compute_damage(
     damage_fraction = curve(depth.values)
     damage_values = damage_fraction * upsampled_exposure
 
+    # Scenario metadata: differs between static and rainfall-driven inputs.
+    if isinstance(depth, RainfallInundationDepth):
+        # Use the per-cell max depth as a one-number summary so DamageMaps
+        # remain comparable via `water_level`.
+        scenario_water_level = float(depth.values.max())
+        scenario = (
+            f"rainfall-driven ({depth.discharge_source}, "
+            f"T={depth.duration_s / 3600:.1f} hr, {depth.method})"
+        )
+    else:
+        scenario_water_level = depth.water_level
+        scenario = f"static water level {depth.water_level:.2f} m"
+
     return DamageMap(
         values=damage_values,
         transform=depth.transform,
         crs=depth.crs,
         bbox=depth.bbox,
-        water_level=depth.water_level,
+        water_level=scenario_water_level,
         curve_name=curve.name,
         units=f"damaged {exposure.units}",
+        scenario=scenario,
     )

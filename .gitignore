@@ -32,6 +32,9 @@ smoke_test.py
 # Per-machine Claude Code settings.
 .claude/
 
+# PyPI upload credentials. NEVER commit.
+.pypirc
+
 # Local virtual envs (the project uses a named conda env, not a local one,
 # but guard against accidental commits if a contributor sets up differently).
 .venv/

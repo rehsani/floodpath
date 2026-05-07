@@ -2,3 +2,11 @@
 
 ipykernel
 pytest
+
+# Optional `floodpath[interactive]` extras — installed by default in dev
+# envs so contributors can run the interactive-module tests and the
+# notebook-based outlet picker. End-users who only want the core pipeline
+# can `pip install floodpath` and skip these.
+leafmap
+ipyleaflet
+matplotlib

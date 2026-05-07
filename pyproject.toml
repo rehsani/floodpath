@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "floodpath"
-version = "0.2.0"
+version = "0.2.1"
 description = "Modular Python pipeline for HAND-based flood inundation and damage estimation."
 readme = "README.md"
 requires-python = ">=3.10"

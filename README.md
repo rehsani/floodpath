@@ -128,12 +128,62 @@ print(f"Outlet peak Q: {discharge.outlet_peak():.1f} m³/s")
 print(f"Total rainfall-driven damage: {damage.values.sum():,.0f} m² built-up")
 ```
 
+## Quickstart — interactive outlet selection (ArcSWAT-style)
+
+For an ArcSWAT-style workflow — fetch a DEM patch, render flow accumulation
+and the stream network on a slippy map, then click the pixel you want to
+use as the watershed outlet — install the optional `interactive` extras
+and use `floodpath.interactive.pick_outlet` from a Jupyter notebook:
+
+```bash
+pip install floodpath[interactive]   # adds leafmap, ipyleaflet, matplotlib
+```
+
+```python
+from floodpath.interactive import pick_outlet
+
+picker = pick_outlet(lat=11.805, lon=37.5625, buffer_deg=0.0375)
+picker.show()  # renders the leafmap widget — click a pixel on a stream
+
+# In a follow-up cell, after clicking:
+selection = picker.selection
+print(f"Outlet snapped to: {selection.outlet}")
+print(f"Upstream basin: {selection.basin.cell_count} cells")
+```
+
+The picker auto-snaps each click to the nearest downstream stream cell
+(via D8 trace) and overlays the delineated upstream basin. The returned
+`OutletSelection` bundles the snapped outlet, the basin mask, and the
+DEM / flow grid / streams used to compute it — feed those straight into
+the rest of the pipeline:
+
+```python
+from floodpath.hydrology import compute_hand
+from floodpath.damage import compute_inundation_depth, compute_damage, JRC_AFRICA_RESIDENTIAL
+
+hand = compute_hand(
+    grid=selection.flow_grid,
+    streams=selection.streams,
+    dem=selection.dem,
+)
+depth = compute_inundation_depth(hand, water_level=5.0)
+# ...
+```
+
+For headless / scripted use (no map widget), call `picker.select(lat, lon)`
+directly — it returns the same `OutletSelection`.
+
+For an end-to-end demo that wires the picker into the full pipeline
+(DEM → flow → streams → outlet → HAND → flood → population affected →
+damage), see [`examples/pick_outlet.ipynb`](examples/pick_outlet.ipynb)
+on GitHub.
+
 ## Modules
 
 | Module | Source | What it provides |
 |---|---|---|
 | `floodpath.dem` | Copernicus GLO-30 (AWS Open Data, COG) | Elevation patch around any (lat, lon) |
-| `floodpath.hydrology` | derived from DEM via `pyflwdir` | Flow direction + accumulation, stream networks (with Strahler order), basin delineation, HAND |
+| `floodpath.hydrology` | derived from DEM via `pyflwdir` | Flow direction + accumulation, stream networks (with Strahler order), basin delineation, snap-to-stream, HAND |
 | `floodpath.exposure` | GHSL R2023A, WorldPop, OpenStreetMap (Overpass) | Built-up surface, population, building footprints |
 | `floodpath.landuse` | ESA WorldCover (10 m, AWS Open Data, COG) | 11-class land-cover raster (2020 v100, 2021 v200), Manning's roughness derivation |
 | `floodpath.soil` | ISRIC SoilGrids 2.0 (250 m, COG) | Sand/silt/clay topsoil composition + USDA texture-triangle classification + NEH 630 Ch7 hydrologic soil group (A/B/C/D) |
@@ -141,6 +191,7 @@ print(f"Total rainfall-driven damage: {damage.values.sum():,.0f} m² built-up")
 | `floodpath.runoff` | NEH 630 Ch9 + Ch10 + landuse + HSG + precip | SCS Curve Number raster + SCS-CN runoff equation `Q = (P-0.2S)²/(P+0.8S)` |
 | `floodpath.routing` | runoff + flow direction (pyflwdir) + roughness + HAND | Hydrologic routing (accumulation + peak discharge) + hydraulic closure (Manning normal-depth at streams, Leopold-Maddock width) + rainfall-driven HAND flood depth |
 | `floodpath.damage` | JRC Huizinga 2017 + DEM/HAND/GHSL/routing | Per-cell flood depth and damage in m² of built-up surface — accepts either a static water-level scenario or a rainfall-driven flood from `floodpath.routing` |
+| `floodpath.interactive` | leafmap + ipyleaflet + matplotlib (optional extras) | Jupyter-based ArcSWAT-style outlet picker: hillshade + streams + click-to-snap + basin delineation |
 
 ## Depth-damage curves
 
